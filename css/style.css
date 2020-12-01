@@ -168,12 +168,10 @@ body {
 /* Projects */
 
 .projects {
-  border: 1px solid red;
   background: #f2f2f2;
 }
 
 .projects__grid {
-  border: 1px solid red;
   display: grid;
   height: 550px;
   grid-template-areas:
@@ -219,21 +217,71 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  color: white
-  ;text-align: center;
+  color: white;
+  text-align: center;
   display: flex;
   flex-direction: column;
   justify-content: center;
   transform: translateX(100%);
   cursor: pointer;
-  transition: transform .3s ease-in-out;
+  transition: transform 0.3s ease-in-out;
 }
 
-.projects__icon{
+.projects__icon {
   margin-top: 10px;
   font-size: 30px;
 }
 
-.projects__item:hover .projects__hover{
+.projects__item:hover .projects__hover {
   transform: translateX(0%);
+}
+
+/* Testimonios */
+
+.testimony__grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.testimony__item {
+  width: 95%;
+  margin: 0 auto;
+  background: var(--color-secundary);
+  box-shadow: 0 8px 10px rgba(66, 66, 66, 0.5);
+  border-radius: 7px;
+  padding: 30px 25px;
+  color: white;
+  margin-bottom: 50px;
+}
+
+
+.testimony__person{
+  display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.testimony__img {
+  width: 100px;
+  min-width: 100px;
+  height: 100px;
+  border: 3px solid white;
+  border-radius: 50%;
+  margin-right: 30px;
+}
+
+.testimony__name{
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.testimony__verification{
+  color: #E0AFA0;
+  font-weight: 700;
+}
+
+.testimony__review{
+  font-weight: 300;
 }
