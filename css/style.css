@@ -53,7 +53,7 @@ body {
 }
 
 .nav__items {
-  color: blanco;
+  color: white;
   text-decoration: none;
   margin-right: 20px;
   padding: 10px 15px;
@@ -256,11 +256,10 @@ body {
   margin-bottom: 50px;
 }
 
-
-.testimony__person{
+.testimony__person {
   display: flex;
-    align-items: center;
-    margin-bottom: 20px;
+  align-items: center;
+  margin-bottom: 20px;
 }
 
 .testimony__img {
@@ -272,16 +271,62 @@ body {
   margin-right: 30px;
 }
 
-.testimony__name{
+.testimony__name {
   font-size: 1.5rem;
   margin-bottom: 10px;
 }
 
-.testimony__verification{
-  color: #E0AFA0;
+.testimony__verification {
+  color: #e0afa0;
   font-weight: 700;
 }
 
-.testimony__review{
+.testimony__review {
   font-weight: 300;
+}
+
+/* footer*/
+
+.footer {
+  background: var(--color-primary);
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.footer__title {
+  font-weight: 400;
+  color: white;
+  font-size: 2rem;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.footer__icons {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.footer__container-icons {
+  display: block;
+  width: 60px;
+  height: 60px;
+  color:white;
+  text-align: center;
+  border: 1px solid white;
+  border-radius: 50%;
+}
+
+.footer__icon {
+  color: inherit;
+  font-size: 30px;
+  text-decoration: none;
+}
+
+.fab.footer__icon {
+  line-height: 60px;
 }
