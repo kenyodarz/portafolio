@@ -315,7 +315,7 @@ body {
   display: block;
   width: 60px;
   height: 60px;
-  color:white;
+  color: white;
   text-align: center;
   border: 1px solid white;
   border-radius: 50%;
@@ -329,4 +329,64 @@ body {
 
 .fab.footer__icon {
   line-height: 60px;
+}
+
+/* Response Design */
+
+@media screen and (max-width: 800px) {
+  :root {
+    --button--padding: 18px 40px;
+  }
+  .nav {
+    justify-content: space-around;
+  }
+
+  .nav__items--cta {
+    border: none;
+  }
+
+  .nav__items {
+    font-weight: 400;
+    border-bottom: 1px solid white;
+    margin-right: 0;
+  }
+
+  .nav__items--footer {
+    border: none;
+  }
+
+  .hero__texts {
+    width: 100%;
+    margin-bottom: 80px;
+  }
+
+  .hero__title {
+    font-size: 2.5rem;
+  }
+
+  .hero__subtitle {
+    font-size: 1.5rem;
+  }
+
+  /* abaut */
+
+  .presentation__copy{
+    width: 100%;
+  }
+
+  .about{
+    grid-template-columns: 1fr;
+  }
+  
+  .about.container{
+    padding-top: 30px;
+  }
+
+  .about__img--left{
+    text-align: center;
+  }
+
+  .about__text{
+    grid-row: 3/4;
+  }
 }
