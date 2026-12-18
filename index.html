@@ -3,238 +3,614 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var saved = localStorage.getItem("color-scheme");
+        if (saved === "light" || saved === "dark") {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+        }
+      } catch (e) {}
+    </script>
+    <title>Jorge Mario Mina Díaz — Senior Backend &amp; FullStack Engineer</title>
+    <meta
+      name="description"
+      content="Portafolio de Jorge Mario Mina Díaz (kenyodarz), Senior Backend &amp; FullStack Software Engineer con más de 12 años de experiencia en Java, Kotlin, TypeScript, Spring, Angular, AWS, Kubernetes, Kafka e IA/MCP."
+    />
+    <meta
+      property="og:title"
+      content="Jorge Mario Mina Díaz — Senior Backend &amp; FullStack Engineer"
+    />
+    <meta
+      property="og:description"
+      content="Arquitectura de microservicios, API First, nube (AWS, Docker, Kubernetes) y automatización con IA y MCP."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Jorge Mario Mina Díaz — Senior Backend &amp; FullStack Engineer"
+    />
+    <meta
+      name="twitter:description"
+      content="Portafolio profesional de ingeniería de software, microservicios y automatización con IA."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d1117'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='26' font-weight='700' fill='%234493f8'%3EJM%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/normalize.css" />
     <link rel="stylesheet" href="css/style.css" />
-    <title>Portafolio</title>
   </head>
   <body>
-    <header class="hero">
-      <div class="container">
-        <nav class="nav">
-          <a href="#" class="nav__items nav__items--cta">Contactame Ahora</a>
-          <a href="#" class="nav__items">Sobre mi</a>
-          <a href="#" class="nav__items">Proyectos</a>
+    <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+    <header class="site-header" id="inicio">
+      <div class="container header-inner">
+        <a href="#inicio" class="brand" aria-label="Inicio — Jorge Mario Mina Díaz">
+          kenyodarz
+        </a>
+
+        <nav class="nav" id="main-nav" aria-label="Navegación principal">
+          <a href="#sobre-mi" class="nav__link">Perfil</a>
+          <a href="#experiencia" class="nav__link">Experiencia</a>
+          <a href="#proyectos" class="nav__link">Proyectos</a>
+          <a href="#habilidades" class="nav__link">Habilidades</a>
+          <a href="#educacion" class="nav__link">Educación</a>
+          <a href="#contacto" class="nav__link nav__link--primary">Contacto</a>
         </nav>
-        <section class="hero__container">
-          <div class="hero__texts">
-            <h1 class="hero__title">Hola soy Jorge Mina [Web developer]</h1>
-            <h2 class="hero__subtitle">Transformando ideas a realidades</h2>
-            <a href="#" class="hero__cta">Contactame ahora</a>
-          </div>
-        </section>
-      </div>
-      <div class="hero__wave" style="overflow: hidden">
-        <svg
-          viewBox="0 0 500 150"
-          preserveAspectRatio="none"
-          style="height: 100%; width: 100%"
-        >
-          <path
-            d="M0.00,49.98 C150.00,150.00 349.20,-50.00 500.00,49.98 L500.00,150.00 L0.00,150.00 Z"
-            style="stroke: none; fill: #fff"
-          ></path>
-        </svg>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-btn theme-toggle"
+            id="theme-toggle"
+            title="Cambiar tema claro u oscuro"
+          >
+            <span class="theme-option theme-option--to-light">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                ></path>
+              </svg>
+              <span class="visually-hidden">Cambiar a tema claro</span>
+            </span>
+            <span class="theme-option theme-option--to-dark">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <span class="visually-hidden">Cambiar a tema oscuro</span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn menu-toggle"
+            id="menu-toggle"
+            aria-label="Abrir menú de navegación"
+            aria-expanded="false"
+            aria-controls="main-nav"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
-    <main>
-      <section class="presentation container">
-        <img
-          src="assets/img/byKenyodarz.jpg"
-          alt="byKenyodarz"
-          class="presentation__picture"
-        />
-        <h2 class="subtitle">Mi nombre es: Jorge Mina</h2>
-        <p class="presentation__copy">
-          Lorem ipsum dolor sit amet consectetur, adipisicing elit. Neque
-          laudantium sit expedita aliquam cupiditate ex doloribus corrupti nihil
-          rerum? Cum culpa ex eum quis, dignissimos repellendus incidunt veniam
-          at facilis.
-        </p>
-        <a href="#" class="presentation__cta">Contactame ahora</a>
-      </section>
-      <section class="about container">
-        <div class="about__texts">
-          <h2 class="subtitle">Mis Habilidades</h2>
-          <p class="about__paragraph">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis
-            error eius quos molestiae debitis sed vitae possimus eveniet
-            excepturi in! Quas aperiam iusto recusandae voluptas expedita
-            pariatur odio consequuntur ducimus?
-          </p>
-          <p class="about__paragraph">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis
-            error eius quos molestiae debitis sed vitae possimus eveniet
-            excepturi in! Quas aperiam iusto recusandae voluptas expedita
-            pariatur odio consequuntur ducimus?
-          </p>
-        </div>
-        <figure class="about__img">
-          <img
-            src="assets/svg/undraw_JavaScript_frameworks.svg"
-            alt="JavaScript_frameworks"
-            class="about__picture"
-          />
-        </figure>
-        <figure class="about__img--left">
-          <img
-            src="assets/svg/undraw_web_developer.svg"
-            alt="web_developer"
-            class="about__picture"
-          />
-        </figure>
-        <div class="about__texts">
-          <h2 class="subtitle">Mis Habilidades</h2>
-          <p class="about__paragraph">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis
-            error eius quos molestiae debitis sed vitae possimus eveniet
-            excepturi in! Quas aperiam iusto recusandae voluptas expedita
-            pariatur odio consequuntur ducimus?
-          </p>
-          <p class="about__paragraph">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis
-            error eius quos molestiae debitis sed vitae possimus eveniet
-            excepturi in! Quas aperiam iusto recusandae voluptas expedita
-            pariatur odio consequuntur ducimus?
-          </p>
+
+    <main id="contenido">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="container hero__grid">
+          <div class="hero__intro">
+            <h1 class="hero__title">Jorge Mario Mina Díaz</h1>
+            <p class="hero__role">Senior Backend &amp; FullStack Software Engineer</p>
+            <p class="hero__lead">
+              Más de 12 años diseñando sistemas distribuidos, microservicios y soluciones
+              API First en Java, Kotlin y TypeScript. Experiencia en nube con AWS, Docker y
+              Kubernetes, mensajería con Kafka y automatización de ingeniería con IA y MCP.
+            </p>
+
+            <div class="hero__actions">
+              <a href="#proyectos" class="btn btn--primary">Ver proyectos</a>
+              <a href="#contacto" class="btn btn--ghost">Escribirme</a>
+            </div>
+
+            <ul class="hero__links" aria-label="Perfiles profesionales">
+              <li>
+                <a
+                  href="https://github.com/kenyodarz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/kenyodarz/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a href="mailto:minajorge@hotmail.com">minajorge@hotmail.com</a>
+              </li>
+            </ul>
+          </div>
+
+          <figure class="hero__portrait">
+            <img
+              src="assets/img/profile.jpg"
+              alt="Retrato de Jorge Mario Mina Díaz"
+              width="480"
+              height="640"
+              class="hero__photo"
+            />
+            <figcaption class="hero__caption">
+              Medellín, Antioquia, Colombia
+            </figcaption>
+          </figure>
         </div>
       </section>
-      <section class="projects">
-        <div class="container">
-          <h2 class="subtitle">Mis Proyectos</h2>
-          <div class="projects__grid">
-            <articule class="projects__item">
-              <img
-                src="assets/img/img1.jpg"
-                alt="proyecto_1"
-                class="projects__img"
-              />
-              <div class="projects__hover">
-                <h2 class="projecs__title">Proyecto</h2>
-                <i class="far fa-file-alt projects__icon"></i>
-              </div>
-            </articule>
-            <articule class="projects__item">
-              <img
-                src="assets/img/img2.jpg"
-                alt="proyecto_1"
-                class="projects__img"
-              />
-              <div class="projects__hover">
-                <h2 class="projecs__title">Proyecto</h2>
-                <i class="far fa-file-alt projects__icon"></i>
-              </div>
-            </articule>
-            <articule class="projects__item">
-              <img
-                src="assets/img/img3.jpg"
-                alt="proyecto_1"
-                class="projects__img"
-              />
-              <div class="projects__hover">
-                <h2 class="projecs__title">Proyecto</h2>
-                <i class="far fa-file-alt projects__icon"></i>
-              </div>
-            </articule>
-            <articule class="projects__item">
-              <img
-                src="assets/img/img4.jpg"
-                alt="proyecto_1"
-                class="projects__img"
-              />
-              <div class="projects__hover">
-                <h2 class="projecs__title">Proyecto</h2>
-                <i class="far fa-file-alt projects__icon"></i>
-              </div>
-            </articule>
-            <articule class="projects__item">
-              <img
-                src="assets/img/img5.jpg"
-                alt="proyecto_1"
-                class="projects__img"
-              />
-              <div class="projects__hover">
-                <h2 class="projecs__title">Proyecto</h2>
-                <i class="far fa-file-alt projects__icon"></i>
-              </div>
-            </articule>
+
+      <!-- PERFIL -->
+      <section class="section" id="sobre-mi">
+        <div class="container split-layout">
+          <div class="split-layout__head">
+            <h2 class="section-title">Perfil</h2>
+          </div>
+          <div class="split-layout__body prose">
+            <p>
+              Soy desarrollador de software con enfoque principal en backend, arquitectura de
+              microservicios, gestión técnica y bases de datos SQL y NoSQL. Trabajo de extremo
+              a extremo desde Kotlin y Java hasta TypeScript con Angular, priorizando
+              claridad en los contratos, rendimiento y mantenibilidad.
+            </p>
+            <p>
+              He participado en plataformas de cobranza, integraciones financieras hacia ERP,
+              orquestadores de APIs, seguridad backend y observabilidad con APM. También fui
+              asistente técnico en la especialización Backend de Digital House, y actualmente
+              construyo herramientas de automatización para equipos de desarrollo con Model
+              Context Protocol (MCP) e inteligencia artificial.
+            </p>
           </div>
         </div>
       </section>
-      <section class="testimony container">
-        <h2 class="subtitle">¿Que dicen de nosotros?</h2>
-        <div class="testimony__grid">
-          <article class="testimony__item">
-            <div class="testimony__person">
-              <img
-                src="assets/svg/undraw_male_avatar.svg"
-                alt="code_inspection"
-                class="testimony__img"
-              />
-              <div class="testimony__texts">
-                <h3 class="testimony__name">Alfredo Barajas</h3>
-                <p class="testimony__verification">Diseñador</p>
+
+      <!-- EXPERIENCIA -->
+      <section class="section" id="experiencia">
+        <div class="container split-layout">
+          <div class="split-layout__head">
+            <h2 class="section-title">Experiencia</h2>
+          </div>
+
+          <div class="split-layout__body ledger">
+            <article class="ledger__row">
+              <div class="ledger__meta">
+                <p class="ledger__date">Ago. 2026 – Actualidad</p>
+                <p class="ledger__place">Bancolombia, Colombia</p>
               </div>
-            </div>
-                <p class="testimony__review">
-                  Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                  Voluptates cum dicta incidunt nemo rem repudiandae perferendis
-                  unde pariatur esse consectetur!
+              <div class="ledger__content">
+                <h3 class="ledger__title">Software Engineer</h3>
+                <ul class="ledger__list">
+                  <li>
+                    Servicio transversal reactivo de notificaciones push (Java 21, Spring Boot
+                    WebFlux, Clean Architecture, R2DBC PostgreSQL, DynamoDB, AWS S3 y RabbitMQ)
+                    con despacho hacia FCM/APNs y observabilidad en Prometheus.
+                  </li>
+                  <li>
+                    Microservicio reactivo transaccional para integración de billetera digital,
+                    cotizaciones en caché distribuida, compra/venta, transferencias y
+                    recompensas protegido con Resilience4j y eventos de dominio.
+                  </li>
+                  <li>
+                    Diseño de suite estandarizada de Skills de IA, flujos Spec-Driven
+                    Development (SDD) y gobernanza multi-agente (Java, Angular, Flutter, Python
+                    y Elixir), incluyendo conversión de APIs a MCP (Spring AI), pruebas BDD con
+                    Karate DSL y documentación viva en Diátaxis/TechDocs.
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="ledger__row">
+              <div class="ledger__meta">
+                <p class="ledger__date">Sep. 2024 – Jul. 2026</p>
+                <p class="ledger__place">GFT LATAM, Colombia</p>
+              </div>
+              <div class="ledger__content">
+                <h3 class="ledger__title">Senior Backend Software Engineer</h3>
+                <ul class="ledger__list">
+                  <li>Desarrollo en Java y TypeScript y soporte a microservicios productivos.</li>
+                  <li>Diseño de bases de datos SQL y NoSQL para servicios de alto volumen.</li>
+                  <li>Implementación de soluciones API First en el proyecto Portal COBRE (Pexto).</li>
+                  <li>Módulo de simuladores de reestructuración de cobranza y enrutamiento entre API V2 y V3 según cliente.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Nota: en la HV original aparecía "OCT. 2022 - AGO. 2022"; ajustado cronológicamente a Ago. 2024 -->
+            <article class="ledger__row">
+              <div class="ledger__meta">
+                <p class="ledger__date">Oct. 2022 – Ago. 2024</p>
+                <p class="ledger__place">Rappi, Colombia</p>
+              </div>
+              <div class="ledger__content">
+                <h3 class="ledger__title">Senior Backend Software Engineer</h3>
+                <ul class="ledger__list">
+                  <li>Desarrollo y mantenimiento de microservicios en Java y Kotlin con infraestructura como código.</li>
+                  <li>Configuración de métricas, observabilidad y APM para servicios críticos.</li>
+                  <li>Flujo de facturas de pago desde operación hacia ERP y almacenamiento de documentos procesados en AWS S3.</li>
+                  <li>Definición de API estándar para el equipo y mejoras de rendimiento sin comprometer integridad.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="ledger__row">
+              <div class="ledger__meta">
+                <p class="ledger__date">Mar. 2022 – Nov. 2023</p>
+                <p class="ledger__place">Digital House, Remoto</p>
+              </div>
+              <div class="ledger__content">
+                <h3 class="ledger__title">Asistente Técnico, Especialización Backend</h3>
+                <ul class="ledger__list">
+                  <li>Apoyo en clases prácticas y teóricas, talleres auxiliares y resolución de dudas técnicas.</li>
+                  <li>Asesorías a estudiantes y evaluación de proyectos y exámenes.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="ledger__row">
+              <div class="ledger__meta">
+                <p class="ledger__date">May. 2021 – Oct. 2022</p>
+                <p class="ledger__place">Personalsoft, Colombia</p>
+              </div>
+              <div class="ledger__content">
+                <h3 class="ledger__title">Senior Software Developer</h3>
+                <ul class="ledger__list">
+                  <li>Desarrollo FullStack (Java, Kotlin y Angular), IaC y soporte a migración de Oracle.</li>
+                  <li>Implementación de controles de seguridad en backend y optimización de desempeño.</li>
+                  <li>Orquestador de APIs para consolidar una vista 360 del cliente.</li>
+                  <li>Sistema asíncrono de entrega de logs de auditoría.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="ledger__row">
+              <div class="ledger__meta">
+                <p class="ledger__date">Mar. 2021 – May. 2021</p>
+                <p class="ledger__place">ADA SA</p>
+              </div>
+              <div class="ledger__content">
+                <h3 class="ledger__title">Analista Desarrollador FullStack</h3>
+                <ul class="ledger__list">
+                  <li>Desarrollo backend para Catastro Antioquia y módulos para SIIGEP.</li>
+                  <li>Desarrollo frontend para Catastro Rionegro.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="ledger__row">
+              <div class="ledger__meta">
+                <p class="ledger__date">Ene. 2020 – Mar. 2021</p>
+                <p class="ledger__place">CDM Transformadores LTDA</p>
+              </div>
+              <div class="ledger__content">
+                <h3 class="ledger__title">Analista Desarrollador FullStack</h3>
+                <ul class="ledger__list">
+                  <li>Microservicios con Spring Cloud (Eureka, Zuul y Ribbon) para conectar 5 aplicaciones operativas sobre una base centralizada.</li>
+                  <li>Sistemas web, móviles y de escritorio para horas en sitio, gastos de viaje, mantenimientos, órdenes de compra y administración SIG.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="ledger__row">
+              <div class="ledger__meta">
+                <p class="ledger__date">Ene. 2016 – Dic. 2019</p>
+                <p class="ledger__place">Independiente</p>
+              </div>
+              <div class="ledger__content">
+                <h3 class="ledger__title">Desarrollador Full-Stack Freelance</h3>
+                <ul class="ledger__list">
+                  <li>Maquetación e implementación de sitios y aplicaciones web.</li>
+                  <li>Sistema web y móvil para gestión de mantenimiento de torres de energía.</li>
+                  <li>Soporte a sistema de citas médicas para IPS en escenarios de alta concurrencia.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="ledger__row">
+              <div class="ledger__meta">
+                <p class="ledger__date">May. 2012 – Jul. 2015</p>
+                <p class="ledger__place">Frontier Coal SAS</p>
+              </div>
+              <div class="ledger__content">
+                <h3 class="ledger__title">Analista Desarrollador FullStack</h3>
+                <ul class="ledger__list">
+                  <li>Aplicaciones de escritorio para control de inventarios, exportaciones y báscula.</li>
+                  <li>Integración vía API entre el sistema de báscula y el ERP Siesa.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROYECTOS -->
+      <section class="section" id="proyectos">
+        <div class="container split-layout">
+          <div class="split-layout__head">
+            <h2 class="section-title">Proyectos</h2>
+            <p class="split-layout__note">
+              Selección de repositorios públicos en GitHub.
+            </p>
+          </div>
+
+          <div class="split-layout__body ledger">
+            <article class="project-row">
+              <div class="project-row__main">
+                <h3 class="project-row__title">
+                  <a
+                    href="https://github.com/kenyodarz/AzureDevOps-Planix"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    AzureDevOps-Planix
+                  </a>
+                </h3>
+                <p class="project-row__desc">
+                  Plataforma para planificar, orquestar y potenciar flujos de trabajo en Azure
+                  DevOps mediante automatización e inteligencia artificial.
                 </p>
-          </article>
-          <article class="testimony__item">
-            <div class="testimony__person">
-              <img
-                src="assets/svg/undraw_female_avatar.svg"
-                alt="code_inspection"
-                class="testimony__img"
-              />
-              <div class="testimony__texts">
-                <h3 class="testimony__name">Doris Rodriguez</h3>
-                <p class="testimony__verification">Desarrolladora</p>
+              </div>
+              <p class="project-row__stack">Java, IA y DevOps</p>
+            </article>
+
+            <article class="project-row">
+              <div class="project-row__main">
+                <h3 class="project-row__title">
+                  <a
+                    href="https://github.com/kenyodarz/TRAFOFLOW"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    TRAFOFLOW
+                  </a>
+                </h3>
+                <p class="project-row__desc">
+                  Proyecto orientado a backend y orquestación de flujos de trabajo desarrollado
+                  con Kotlin.
+                </p>
+              </div>
+              <p class="project-row__stack">Kotlin</p>
+            </article>
+
+            <article class="project-row">
+              <div class="project-row__main">
+                <h3 class="project-row__title">
+                  <a
+                    href="https://github.com/kenyodarz/scaffold-clean-architecture"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    scaffold-clean-architecture
+                  </a>
+                </h3>
+                <p class="project-row__desc">
+                  Plugin de Gradle para generar aplicaciones Java con Clean Architecture listas
+                  para ejecutarse desde el primer minuto.
+                </p>
+              </div>
+              <p class="project-row__stack">Java, Gradle</p>
+            </article>
+
+            <article class="project-row">
+              <div class="project-row__main">
+                <h3 class="project-row__title">
+                  <a
+                    href="https://github.com/kenyodarz/Mcp-Java-Example"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Mcp-Java-Example
+                  </a>
+                </h3>
+                <p class="project-row__desc">
+                  Ejemplo práctico de Model Context Protocol (MCP) en Java para exponer
+                  herramientas y servicios a agentes de IA.
+                </p>
+              </div>
+              <p class="project-row__stack">Java, MCP</p>
+            </article>
+
+            <article class="project-row">
+              <div class="project-row__main">
+                <h3 class="project-row__title">
+                  <a
+                    href="https://github.com/kenyodarz/ai-skills"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    ai-skills
+                  </a>
+                </h3>
+                <p class="project-row__desc">
+                  Colección de habilidades y guías reutilizables para flujos de ingeniería
+                  asistidos por agentes de IA.
+                </p>
+              </div>
+              <p class="project-row__stack">AI Agents</p>
+            </article>
+
+            <article class="project-row">
+              <div class="project-row__main">
+                <h3 class="project-row__title">
+                  <a
+                    href="https://github.com/kenyodarz/ControlHorarioApp"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    ControlHorarioApp
+                  </a>
+                </h3>
+                <p class="project-row__desc">
+                  Aplicación web para el control de horas extras, integrada con su backend
+                  dedicado en Java (<code>extras-backend</code>).
+                </p>
+              </div>
+              <p class="project-row__stack">TypeScript, Java</p>
+            </article>
+
+            <div class="ledger__footer">
+              <a
+                href="https://github.com/kenyodarz?tab=repositories"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link"
+              >
+                Explorar todos los repositorios en GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HABILIDADES -->
+      <section class="section" id="habilidades">
+        <div class="container split-layout">
+          <div class="split-layout__head">
+            <h2 class="section-title">Habilidades</h2>
+          </div>
+
+          <div class="split-layout__body skills-columns">
+            <div class="skill-group">
+              <h3>Backend y arquitectura</h3>
+              <p>
+                Java 21, Kotlin, Spring Boot, Spring WebFlux, Spring Data, Spring Cloud,
+                microservicios, API First, Clean Architecture y Resilience4j.
+              </p>
+            </div>
+
+            <div class="skill-group">
+              <h3>Frontend y móvil</h3>
+              <p>
+                TypeScript, JavaScript, Angular, PrimeNG, Ionic Framework, HTML5 y CSS3.
+              </p>
+            </div>
+
+            <div class="skill-group">
+              <h3>Cloud, DevOps y datos</h3>
+              <p>
+                AWS (S3, DynamoDB), Docker, Kubernetes, Jenkins, Kafka, RabbitMQ, PostgreSQL
+                (R2DBC), Oracle, SQL, NoSQL y GitHub.
+              </p>
+            </div>
+
+            <div class="skill-group">
+              <h3>IA, automatización y calidad</h3>
+              <p>
+                Model Context Protocol (MCP), Spring AI, Spec-Driven Development (SDD),
+                agentes y skills de IA, Karate DSL, Azure DevOps, Prometheus/APM y TechDocs
+                (Diátaxis).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCACIÓN -->
+      <section class="section" id="educacion">
+        <div class="container split-layout">
+          <div class="split-layout__head">
+            <h2 class="section-title">Educación</h2>
+          </div>
+
+          <div class="split-layout__body ledger">
+            <div class="edu-row">
+              <p class="ledger__date">Pregrado</p>
+              <div>
+                <h3 class="ledger__title">Ingeniería de Software</h3>
+                <p class="ledger__place">Universidad Francisco de Paula Santander, Cúcuta</p>
               </div>
             </div>
-              <p class="testimony__review">
-                Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                Voluptates cum dicta incidunt nemo rem repudiandae perferendis
-                unde pariatur esse consectetur!
+
+            <div class="edu-row">
+              <p class="ledger__date">Tecnólogo, 2020</p>
+              <div>
+                <h3 class="ledger__title">Análisis y Desarrollo de Sistemas de Información (ADSI)</h3>
+                <p class="ledger__place">SENA, Cúcuta</p>
+              </div>
+            </div>
+
+            <div class="edu-row">
+              <p class="ledger__date">Idioma</p>
+              <div>
+                <h3 class="ledger__title">Español</h3>
+                <p class="ledger__place">Nativo</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACTO -->
+      <section class="section section--contact" id="contacto">
+        <div class="container">
+          <div class="contact-panel">
+            <div>
+              <h2 class="section-title">Contacto</h2>
+              <p class="contact-panel__lead">
+                Disponible para conversar sobre arquitectura backend, proyectos de software o
+                automatización con IA.
               </p>
-          </article>
+            </div>
+
+            <div class="contact-panel__actions">
+              <a href="mailto:minajorge@hotmail.com" class="btn btn--primary">
+                Enviar correo
+              </a>
+              <button type="button" class="btn btn--ghost" id="copy-email">
+                Copiar dirección
+              </button>
+              <a
+                href="https://www.linkedin.com/in/kenyodarz/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--ghost"
+              >
+                LinkedIn
+              </a>
+            </div>
+            <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+          </div>
         </div>
       </section>
     </main>
-    <footer class="footer">
-      <div class="container footer__grid">
-        <nav class="nav nav--footer">
-          <a href="" class="nav__items nav__items--footer">Inicio</a>
-          <a href="" class="nav__items nav__items--footer">Sobre mi</a>
-          <a href="" class="nav__items nav__items--footer">Mis skills</a>
-          <a href="" class="nav__items nav__items--footer">Proyectos</a>
-        </nav>
-        <section class="footer__contact">
-          <h3 class="footer__title">Contactame</h3>
-          <div class="footer__icons">
-            <span class="footer__container-icons">
-              <a class="fab fa-facebook footer__icon" href="#"></a>
-            </span>
-            <span class="footer__container-icons">
-              <a class="fab fa-twitter footer__icon" href="#"></a>
-            </span>
-            <span class="footer__container-icons">
-              <a class="fab fa-instagram footer__icon" href="#"></a>
-            </span>
-            <span class="footer__container-icons">
-              <a class="fab fa-linkedin-in footer__icon" href="#"></a>
-            </span>
-            <span class="footer__container-icons">
-              <a class="fab fa-whatsapp footer__icon" href="#"></a>
-            </span>
-          </div>
-        </section>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="year">2026</span> Jorge Mario Mina Díaz</p>
+        <div class="footer-links">
+          <a href="https://github.com/kenyodarz" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/kenyodarz/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="#inicio">Arriba</a>
+        </div>
       </div>
     </footer>
-    <script
-      src="https://kit.fontawesome.com/f955c68031.js"
-      crossorigin="anonymous"
-    ></script>
+
+    <script src="js/main.js" defer></script>
   </body>
 </html>
